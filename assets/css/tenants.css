@@ -1,0 +1,11 @@
+/* ============================================================
+   Tenants Page
+   ============================================================ */
+#leasingAlerts .card { margin-bottom: 0; }
+
+/* Tenant avatar in table */
+.avatar-sm {
+  flex-shrink: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+}

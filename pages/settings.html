@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Settings — ApexAsset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link rel="stylesheet" href="../assets/css/variables.css">
+<script>!function(){var t=localStorage.getItem("apex_theme")||"light";document.documentElement.setAttribute("data-theme",t)}()</script>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+<link rel="stylesheet" href="../assets/css/settings.css">
+</head>
+<body>
+<div class="app-container">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><div class="logo"><div class="logo-icon"><i class="ph-fill ph-buildings"></i></div><span>ApexAsset</span></div></div>
+  <div class="sidebar-menu">
+    <div class="menu-label">Overview</div>
+    <a href="overview.html" class="menu-item nav-item"><i class="ph ph-squares-four"></i> Dashboard</a>
+    <a href="analytics.html" class="menu-item nav-item"><i class="ph ph-chart-line-up"></i> Analytics</a>
+    <a href="financials.html" class="menu-item nav-item"><i class="ph ph-wallet"></i> Financials</a>
+    <div class="menu-label">Asset Management</div>
+    <a href="properties.html" class="menu-item nav-item"><i class="ph ph-house-line"></i> Properties</a>
+    <a href="vehicles.html" class="menu-item nav-item"><i class="ph ph-car"></i> Vehicles</a>
+    <a href="equipment.html" class="menu-item nav-item"><i class="ph ph-wrench"></i> Equipment</a>
+    <div class="menu-label">People & Operations</div>
+    <a href="tenants.html" class="menu-item nav-item"><i class="ph ph-users"></i> Tenants</a>
+    <a href="maintenance.html" class="menu-item nav-item"><i class="ph ph-toolbox"></i> Maintenance</a>
+    <div class="menu-label">System</div>
+    <a href="reports.html" class="menu-item nav-item"><i class="ph ph-file-text"></i> Reports</a>
+    <a href="settings.html" class="menu-item nav-item"><i class="ph ph-gear"></i> Settings</a>
+  </div>
+  <div class="sidebar-footer">
+    <a href="help.html" class="menu-item"><i class="ph ph-question"></i> Help Center</a>
+    <a href="#" class="menu-item" id="logoutBtn" style="color:#ef4444"><i class="ph ph-sign-out"></i> Logout</a>
+  </div>
+</aside>
+<main class="main-content">
+  <header class="top-header">
+    <div class="header-left">
+      <button class="menu-toggle" id="sidebarToggle"><i class="ph ph-list"></i></button>
+      <div class="search-bar"><i class="ph ph-magnifying-glass"></i><input type="text" placeholder="Search settings..."></div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="themeToggle"><i class="ph ph-moon"></i></button>
+      <button class="icon-btn"><i class="ph ph-chat-circle-text"></i></button>
+      <button class="icon-btn" id="notifBtn"><i class="ph ph-bell"></i><span class="badge" style="display:none"></span></button>
+      <div class="user-profile">
+        <img src="https://i.pravatar.cc/150?img=11" alt="Avatar" class="avatar">
+        <div class="user-info"><span class="user-name" id="userNameDisplay">Loading...</span><span class="user-role">Landlord</span></div>
+      </div>
+    </div>
+  </header>
+  <div class="dashboard-body">
+    <div class="dashboard-header">
+      <div><h1 class="page-title">Settings</h1><p class="page-subtitle">Manage your account, security, and preferences.</p></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:220px 1fr;gap:1.5rem;align-items:start">
+      <!-- Settings Nav -->
+      <div class="card" style="padding:0.5rem">
+        <button class="settings-tab active" data-target="settingsGeneral" style="width:100%;text-align:left;padding:0.75rem 1rem;border-radius:var(--radius-md);display:flex;align-items:center;gap:0.75rem;background:transparent;border:none;cursor:pointer;color:var(--text-primary);font-size:0.9rem;transition:var(--transition-base)">
+          <i class="ph ph-user"></i> Profile
+        </button>
+        <button class="settings-tab" data-target="settingsSecurity" style="width:100%;text-align:left;padding:0.75rem 1rem;border-radius:var(--radius-md);display:flex;align-items:center;gap:0.75rem;background:transparent;border:none;cursor:pointer;color:var(--text-primary);font-size:0.9rem;transition:var(--transition-base)">
+          <i class="ph ph-lock"></i> Security
+        </button>
+        <button class="settings-tab" data-target="settingsAppearance" style="width:100%;text-align:left;padding:0.75rem 1rem;border-radius:var(--radius-md);display:flex;align-items:center;gap:0.75rem;background:transparent;border:none;cursor:pointer;color:var(--text-primary);font-size:0.9rem;transition:var(--transition-base)">
+          <i class="ph ph-paint-brush"></i> Appearance
+        </button>
+      </div>
+
+      <!-- Settings Panels -->
+      <div>
+        <!-- Profile Panel -->
+        <div id="settingsGeneral" class="settings-panel active card">
+          <h3 style="margin-bottom:1.5rem;font-size:1rem;font-weight:700;padding-bottom:0.75rem;border-bottom:1px solid var(--border-color)"><i class="ph ph-user"></i> Profile Information</h3>
+          <form id="profileForm">
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Full Name *</label><input type="text" id="settingsName" name="name" class="form-control" required></div>
+              <div class="form-group"><label class="form-label">Email *</label><input type="email" id="settingsEmail" name="email" class="form-control" required></div>
+            </div>
+            <div class="form-group"><label class="form-label">Phone</label><input type="tel" name="phone" class="form-control" placeholder="+1 555 000 0000"></div>
+            <button type="submit" class="action-btn btn-primary"><i class="ph ph-floppy-disk"></i> Save Profile</button>
+          </form>
+        </div>
+
+        <!-- Security Panel -->
+        <div id="settingsSecurity" class="settings-panel card" style="display:none">
+          <h3 style="margin-bottom:1.5rem;font-size:1rem;font-weight:700;padding-bottom:0.75rem;border-bottom:1px solid var(--border-color)"><i class="ph ph-lock"></i> Change Password</h3>
+          <form id="passwordForm">
+            <div class="form-group"><label class="form-label">Current Password *</label><input type="password" name="current_password" class="form-control" required></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">New Password *</label><input type="password" name="new_password" class="form-control" required minlength="8" placeholder="Min. 8 characters"></div>
+              <div class="form-group"><label class="form-label">Confirm Password *</label><input type="password" name="confirm_password" class="form-control" required minlength="8"></div>
+            </div>
+            <button type="submit" class="action-btn btn-primary"><i class="ph ph-lock-key"></i> Change Password</button>
+          </form>
+        </div>
+
+        <!-- Appearance Panel -->
+        <div id="settingsAppearance" class="settings-panel card" style="display:none">
+          <h3 style="margin-bottom:1.5rem;font-size:1rem;font-weight:700;padding-bottom:0.75rem;border-bottom:1px solid var(--border-color)"><i class="ph ph-paint-brush"></i> Appearance</h3>
+          <div class="form-group">
+            <label class="form-label">Color Theme</label>
+            <div style="display:flex;gap:1rem;margin-top:0.5rem">
+              <button onclick="document.documentElement.setAttribute('data-theme','light');localStorage.setItem('apex_theme','light');UI.showToast('Light mode activated','success')" class="action-btn" style="flex:1;justify-content:center"><i class="ph ph-sun"></i> Light</button>
+              <button onclick="document.documentElement.setAttribute('data-theme','dark');localStorage.setItem('apex_theme','dark');UI.showToast('Dark mode activated','success')" class="action-btn" style="flex:1;justify-content:center"><i class="ph ph-moon"></i> Dark</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/landlord.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+<script src="../assets/js/settings.js"></script>
+</body>
+</html>

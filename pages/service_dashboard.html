@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Service Dashboard — ApexAsset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="../assets/css/tenant.css">
+</head>
+<body>
+<div class="tenant-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="tenant-sidebar">
+    <div class="sidebar-header">
+      <div class="logo"><div class="logo-icon"><i class="ph-fill ph-buildings"></i></div><span>ApexAsset</span></div>
+    </div>
+    <div class="tenant-nav">
+      <button class="nav-tab active" data-target="tasks"><i class="ph ph-toolbox"></i> My Tasks</button>
+      <button class="nav-tab" data-target="messages"><i class="ph ph-chat-circle-text"></i> Messages</button>
+    </div>
+    <div class="tenant-sidebar-footer">
+      <div class="user-mini">
+        <div class="user-mini-avatar" id="userInitial">S</div>
+        <div>
+          <div class="user-mini-name" id="userNameDisplay">Loading...</div>
+          <div class="user-mini-role">Service Provider</div>
+        </div>
+      </div>
+      <a href="#" id="logoutBtn" class="logout-link"><i class="ph ph-sign-out"></i> Logout</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="tenant-main">
+
+    <header class="tenant-topbar">
+      <h2 id="pageTitleBar" style="font-size:1.1rem;font-weight:700">My Tasks</h2>
+      <div style="display:flex;align-items:center;gap:0.5rem">
+        <button class="icon-btn" id="themeToggle"><i class="ph ph-moon"></i></button>
+        <button class="icon-btn" id="notifBtn"><i class="ph ph-bell"></i><span class="badge" style="display:none"></span></button>
+      </div>
+    </header>
+
+    <!-- TASKS SECTION -->
+    <section id="tasks" class="dash-section active">
+      <div class="tenant-body">
+        <div class="section-topbar">
+          <div>
+            <h2 class="page-title">My Work Orders</h2>
+            <p class="page-subtitle">Maintenance tasks assigned to you across all properties.</p>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="tenant-kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="card kpi-card">
+            <div class="kpi-header"><span class="kpi-title">Assigned</span><div class="kpi-icon icon-blue"><i class="ph ph-list-checks"></i></div></div>
+            <div class="kpi-value" id="statAssigned">—</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-header"><span class="kpi-title">In Progress</span><div class="kpi-icon icon-yellow"><i class="ph ph-clock"></i></div></div>
+            <div class="kpi-value" id="statInProgress">—</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-header"><span class="kpi-title">Completed</span><div class="kpi-icon icon-green"><i class="ph ph-check-circle"></i></div></div>
+            <div class="kpi-value" id="statCompleted">—</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-header"><span class="kpi-title">Pending</span><div class="kpi-icon icon-purple"><i class="ph ph-hourglass"></i></div></div>
+            <div class="kpi-value" id="statPending">—</div>
+          </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div style="display:flex;gap:0.5rem;margin-bottom:1.25rem;flex-wrap:wrap">
+          <button class="task-filter-btn action-btn active" data-status="" style="font-size:0.82rem">All</button>
+          <button class="task-filter-btn action-btn" data-status="approved" style="font-size:0.82rem"><i class="ph ph-check"></i> Approved</button>
+          <button class="task-filter-btn action-btn" data-status="in_progress" style="font-size:0.82rem"><i class="ph ph-clock"></i> In Progress</button>
+          <button class="task-filter-btn action-btn" data-status="completed" style="font-size:0.82rem"><i class="ph ph-check-circle"></i> Completed</button>
+        </div>
+
+        <div class="card" style="padding:0">
+          <div class="table-responsive">
+            <table class="premium-table" id="tasksTable">
+              <thead><tr><th>#</th><th>Task</th><th>Location</th><th>Description</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MESSAGES SECTION -->
+    <section id="messages" class="dash-section">
+      <div class="messages-layout">
+        <div class="chat-sidebar-panel">
+          <div class="chat-sidebar-header"><h4><i class="ph ph-users"></i> Landlords</h4></div>
+          <div id="contactList"></div>
+        </div>
+        <div class="chat-main-panel">
+          <div class="chat-header"><h4 id="chatTitle" style="font-weight:700">Select a contact</h4></div>
+          <div class="chat-messages" id="chatMessages">
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text-muted)">
+              <i class="ph ph-chat-circle-text" style="font-size:3rem;margin-bottom:0.75rem"></i>
+              <p>Select a landlord to start a conversation</p>
+            </div>
+          </div>
+          <form id="sendMessageForm" class="chat-input-form">
+            <input type="text" id="messageInput" class="form-control" placeholder="Type a message..." autocomplete="off">
+            <button type="submit" class="action-btn btn-primary" style="flex-shrink:0"><i class="ph ph-paper-plane-tilt"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- COMPLETE TASK MODAL -->
+<div class="modal-overlay" id="completeTaskModal">
+  <div class="modal-card" style="max-width:480px">
+    <div class="modal-header">
+      <h3 class="modal-title"><i class="ph ph-check-circle"></i> Complete Work Order</h3>
+      <button class="icon-btn" onclick="closeModal('completeTaskModal')"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="completeTaskForm">
+        <input type="hidden" id="completeTaskId" name="task_id">
+        <div class="form-group">
+          <label class="form-label">Actual Cost ($)</label>
+          <input type="number" name="actual_cost" class="form-control" value="0" min="0" step="0.01" placeholder="0.00">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Completion Notes</label>
+          <textarea name="notes" class="form-control" rows="3" placeholder="Describe what was done..."></textarea>
+        </div>
+        <div style="display:flex;gap:1rem;margin-top:1rem">
+          <button type="button" onclick="closeModal('completeTaskModal')" class="action-btn btn-ghost" style="flex:1;justify-content:center">Cancel</button>
+          <button type="submit" class="action-btn btn-primary" style="flex:2;justify-content:center"><i class="ph ph-check-circle"></i> Mark Completed</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/messages.js"></script>
+<script src="../assets/js/service.js"></script>
+<script>
+// Theme
+const st = localStorage.getItem('apex_theme') || 'light';
+document.documentElement.setAttribute('data-theme', st);
+const ti = document.querySelector('#themeToggle i');
+if(ti) ti.className = st === 'dark' ? 'ph ph-sun' : 'ph ph-moon';
+document.getElementById('themeToggle')?.addEventListener('click', () => {
+  const c = document.documentElement.getAttribute('data-theme');
+  const n = c === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', n);
+  localStorage.setItem('apex_theme', n);
+  const ic = document.querySelector('#themeToggle i');
+  if(ic) ic.className = n === 'dark' ? 'ph ph-sun' : 'ph ph-moon';
+});
+// Page title sync
+document.querySelectorAll('.nav-tab').forEach(t => {
+  t.addEventListener('click', () => {
+    const el = document.getElementById('pageTitleBar');
+    if(el) el.textContent = t.textContent.trim();
+  });
+});
+// Active filter style
+document.querySelectorAll('.task-filter-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.task-filter-btn').forEach(x => x.style.cssText = '');
+    b.style.background = 'var(--accent-primary)';
+    b.style.color = 'white';
+    b.style.borderColor = 'transparent';
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — ApexAsset</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <script>!function(){var t=localStorage.getItem("apex_theme")||"light";document.documentElement.setAttribute("data-theme",t)}()</script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-card" style="max-width:460px;position:relative;">
+
+        <a href="index.html" style="position:absolute;top:1.5rem;left:1.5rem;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.04);border:1px solid var(--border-color);color:var(--text-primary);text-decoration:none;font-size:1.1rem;transition:all 0.2s" title="Back">
+            <i class="ph ph-arrow-left"></i>
+        </a>
+
+        <div class="auth-header">
+            <div class="logo-icon"><i class="ph-fill ph-buildings"></i></div>
+            <h1>ApexAsset</h1>
+            <p>Create your free account</p>
+        </div>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label class="form-label" for="reg-name">Full Name *</label>
+                <input type="text" id="reg-name" name="name" class="form-control" required placeholder="Jane Smith" autocomplete="name">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="reg-email">Email Address *</label>
+                <input type="email" id="reg-email" name="email" class="form-control" required placeholder="you@example.com" autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="reg-phone">Phone Number</label>
+                <input type="tel" id="reg-phone" name="phone" class="form-control" placeholder="+1 555 000 0000" autocomplete="tel">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="reg-role">I am a... *</label>
+                <select id="reg-role" name="role" class="form-control" required>
+                    <option value="" disabled selected>Select your role</option>
+                    <option value="landlord">🏢 Landlord / Property Manager</option>
+                    <option value="tenant">🏠 Tenant / Renter</option>
+                    <option value="service">🔧 Service Provider / Contractor</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="reg-password">Password *</label>
+                <input type="password" id="reg-password" name="password" class="form-control" required placeholder="Min. 8 characters" autocomplete="new-password" minlength="8">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="reg-confirm">Confirm Password *</label>
+                <input type="password" id="reg-confirm" name="confirm_password" class="form-control" required placeholder="Repeat password" autocomplete="new-password" minlength="8">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+                <i class="ph ph-user-plus"></i> Create Account
+            </button>
+        </form>
+
+        <div class="auth-footer" style="text-align:center;margin-top:1.5rem;font-size:0.875rem;color:var(--text-muted)">
+            Already have an account? <a href="login.html" style="color:var(--accent-primary);font-weight:600">Sign in</a>
+        </div>
+    </div>
+</div>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+*.DS_Store
+
+# XAMPP / local config
+api/includes/db.php
+
+# Diagnostic files (remove before production)
+api/test_db.php
+api/create_admin.php
+
+# IDE
+.vscode/
+*.code-workspace
+
+# Node (if any)
+node_modules/

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Admin — ApexAsset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="../assets/css/tenant.css">
+</head>
+<body>
+<div class="tenant-layout">
+  <aside class="tenant-sidebar">
+    <div class="sidebar-header">
+      <div class="logo"><div class="logo-icon"><i class="ph-fill ph-buildings"></i></div><span>ApexAsset</span></div>
+    </div>
+    <div class="tenant-nav">
+      <button class="nav-tab active" data-target="overview"><i class="ph ph-squares-four"></i> Overview</button>
+      <button class="nav-tab" data-target="users"><i class="ph ph-users"></i> Users</button>
+    </div>
+    <div class="tenant-sidebar-footer">
+      <div class="user-mini">
+        <div class="user-mini-avatar">A</div>
+        <div><div class="user-mini-name" id="userNameDisplay">Admin</div><div class="user-mini-role">System Admin</div></div>
+      </div>
+      <a href="#" id="logoutBtn" class="logout-link"><i class="ph ph-sign-out"></i> Logout</a>
+    </div>
+  </aside>
+
+  <main class="tenant-main">
+    <header class="tenant-topbar">
+      <h2 style="font-size:1.1rem;font-weight:700">Admin Panel</h2>
+      <div style="display:flex;gap:0.5rem">
+        <button class="icon-btn" id="themeToggle"><i class="ph ph-moon"></i></button>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="dash-section active">
+      <div class="tenant-body">
+        <div class="welcome-banner">
+          <div>
+            <h1 style="font-size:1.4rem;font-weight:800;margin-bottom:0.25rem">System Administration</h1>
+            <p style="opacity:0.85;font-size:0.9rem">Platform-wide stats and user management.</p>
+          </div>
+          <i class="ph ph-shield-check" style="font-size:3rem;opacity:0.3"></i>
+        </div>
+        <div class="tenant-kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="card kpi-card">
+            <div class="kpi-header"><span class="kpi-title">Total Users</span><div class="kpi-icon icon-blue"><i class="ph ph-users"></i></div></div>
+            <div class="kpi-value" id="statTotalUsers">—</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-header"><span class="kpi-title">Landlords</span><div class="kpi-icon icon-purple"><i class="ph ph-house-line"></i></div></div>
+            <div class="kpi-value" id="statLandlords">—</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-header"><span class="kpi-title">Tenants</span><div class="kpi-icon icon-green"><i class="ph ph-door-open"></i></div></div>
+            <div class="kpi-value" id="statTenants">—</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-header"><span class="kpi-title">Service Providers</span><div class="kpi-icon icon-yellow"><i class="ph ph-toolbox"></i></div></div>
+            <div class="kpi-value" id="statService">—</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Recent Registrations</h3></div>
+          <div class="table-responsive">
+            <table class="premium-table" id="usersTable">
+              <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th></tr></thead>
+              <tbody><tr><td colspan="6" class="empty-state"><i class="ph ph-spinner" style="animation:spin 1s linear infinite"></i></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USERS -->
+    <section id="users" class="dash-section">
+      <div class="tenant-body">
+        <div class="section-topbar">
+          <div><h2 class="page-title">All Users</h2><p class="page-subtitle">Manage platform accounts.</p></div>
+        </div>
+        <div class="card" style="padding:0">
+          <div class="table-responsive">
+            <table class="premium-table" id="allUsersTable">
+              <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Phone</th><th>Status</th><th>Last Login</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const user = await requireAuth('admin');
+    if (!user) return;
+    document.getElementById('userNameDisplay').textContent = user.name;
+
+    // Theme
+    const t = localStorage.getItem('apex_theme')||'light';
+    document.documentElement.setAttribute('data-theme', t);
+    document.querySelector('#themeToggle i').className = t==='dark'?'ph ph-sun':'ph ph-moon';
+    document.getElementById('themeToggle')?.addEventListener('click',()=>{
+        const c = document.documentElement.getAttribute('data-theme');
+        const n = c==='dark'?'light':'dark';
+        document.documentElement.setAttribute('data-theme',n);
+        localStorage.setItem('apex_theme',n);
+        document.querySelector('#themeToggle i').className = n==='dark'?'ph ph-sun':'ph ph-moon';
+    });
+
+    // Logout
+    document.getElementById('logoutBtn')?.addEventListener('click', async e=>{
+        e.preventDefault(); await API.logout(); window.location.href='../login.html';
+    });
+
+    // Tabs
+    document.querySelectorAll('.nav-tab').forEach(tab=>{
+        tab.addEventListener('click',()=>{
+            document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+            document.querySelectorAll('.dash-section').forEach(s=>s.classList.remove('active'));
+            tab.classList.add('active');
+            document.getElementById(tab.dataset.target)?.classList.add('active');
+            if (tab.dataset.target==='users') loadAllUsers();
+        });
+    });
+
+    // Load admin stats
+    await loadAdminStats();
+});
+
+async function loadAdminStats() {
+    const res = await API.get('/api/admin_api.php?action=get_stats');
+    if (res.status !== 'success') return;
+    const s = res.stats;
+    document.getElementById('statTotalUsers').textContent = s.total || 0;
+    document.getElementById('statLandlords').textContent  = s.landlords || 0;
+    document.getElementById('statTenants').textContent    = s.tenants || 0;
+    document.getElementById('statService').textContent    = s.service || 0;
+
+    const tbody = document.querySelector('#usersTable tbody');
+    if (tbody && res.recent) {
+        tbody.innerHTML = res.recent.map(u=>`
+            <tr>
+                <td style="color:var(--text-muted)">#${u.id}</td>
+                <td style="font-weight:600">${u.name}</td>
+                <td>${u.email}</td>
+                <td>${UI.statusBadge(u.role)}</td>
+                <td>${UI.statusBadge(u.status)}</td>
+                <td>${UI.formatDate(u.created_at)}</td>
+            </tr>`).join('');
+    }
+}
+
+async function loadAllUsers() {
+    const res = await API.get('/api/admin_api.php?action=get_users');
+    if (res.status !== 'success') return;
+    const tbody = document.querySelector('#allUsersTable tbody');
+    if (!tbody) return;
+    tbody.innerHTML = res.data.map(u=>`
+        <tr>
+            <td style="color:var(--text-muted)">#${u.id}</td>
+            <td style="font-weight:600">${u.name}</td>
+            <td>${u.email}</td>
+            <td>${UI.statusBadge(u.role)}</td>
+            <td>${u.phone||'—'}</td>
+            <td>${UI.statusBadge(u.status)}</td>
+            <td>${UI.formatDate(u.last_login)||'Never'}</td>
+            <td>
+                ${u.status==='active'
+                    ? `<button class="action-btn" style="font-size:0.78rem;color:var(--accent-danger)" onclick="toggleUser(${u.id},'banned')"><i class="ph ph-ban"></i> Ban</button>`
+                    : `<button class="action-btn" style="font-size:0.78rem;color:var(--accent-success)" onclick="toggleUser(${u.id},'active')"><i class="ph ph-check"></i> Activate</button>`}
+            </td>
+        </tr>`).join('');
+}
+
+async function toggleUser(id, status) {
+    const res = await API.post('/api/admin_api.php', { action:'toggle_user', id, status });
+    if (res.status==='success') { UI.showToast('User updated', 'success'); loadAllUsers(); }
+    else UI.showToast(res.message||'Failed','error');
+}
+</script>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+</body>
+</html>

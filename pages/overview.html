@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — ApexAsset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link rel="stylesheet" href="../assets/css/variables.css">
+<script>!function(){var t=localStorage.getItem("apex_theme")||"light";document.documentElement.setAttribute("data-theme",t)}()</script>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+<link rel="stylesheet" href="../assets/css/overview.css">
+</head>
+<body>
+<div class="app-container">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo"><div class="logo-icon"><i class="ph-fill ph-buildings"></i></div><span>ApexAsset</span></div>
+  </div>
+  <div class="sidebar-menu">
+    <div class="menu-label">Overview</div>
+    <a href="overview.html"    class="menu-item nav-item" id="nav-overview"><i class="ph ph-squares-four"></i> Dashboard</a>
+    <a href="analytics.html"   class="menu-item nav-item" id="nav-analytics"><i class="ph ph-chart-line-up"></i> Analytics</a>
+    <a href="financials.html"  class="menu-item nav-item" id="nav-financials"><i class="ph ph-wallet"></i> Financials</a>
+    <div class="menu-label">Asset Management</div>
+    <a href="properties.html"  class="menu-item nav-item" id="nav-properties"><i class="ph ph-house-line"></i> Properties</a>
+    <a href="vehicles.html"    class="menu-item nav-item" id="nav-vehicles"><i class="ph ph-car"></i> Vehicles</a>
+    <a href="equipment.html"   class="menu-item nav-item" id="nav-equipment"><i class="ph ph-wrench"></i> Equipment</a>
+    <div class="menu-label">People & Operations</div>
+    <a href="tenants.html"     class="menu-item nav-item" id="nav-tenants"><i class="ph ph-users"></i> Tenants</a>
+    <a href="maintenance.html" class="menu-item nav-item" id="nav-maintenance"><i class="ph ph-toolbox"></i> Maintenance</a>
+    <div class="menu-label">System</div>
+    <a href="reports.html"     class="menu-item nav-item" id="nav-reports"><i class="ph ph-file-text"></i> Reports</a>
+    <a href="settings.html"    class="menu-item nav-item" id="nav-settings"><i class="ph ph-gear"></i> Settings</a>
+  </div>
+  <div class="sidebar-footer">
+    <a href="help.html" class="menu-item"><i class="ph ph-question"></i> Help Center</a>
+    <a href="#" class="menu-item" id="logoutBtn" style="color:#ef4444"><i class="ph ph-sign-out"></i> Logout</a>
+  </div>
+</aside>
+
+<main class="main-content">
+  <header class="top-header">
+    <div class="header-left">
+      <button class="menu-toggle" id="sidebarToggle"><i class="ph ph-list"></i></button>
+      <div class="search-bar"><i class="ph ph-magnifying-glass"></i><input type="text" placeholder="Search assets, tenants, units..."></div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="themeToggle"><i class="ph ph-moon"></i></button>
+      <button class="icon-btn"><i class="ph ph-chat-circle-text"></i></button>
+      <button class="icon-btn" id="notifBtn"><i class="ph ph-bell"></i><span class="badge" style="display:none"></span></button>
+      <div class="user-profile">
+        <img src="https://i.pravatar.cc/150?img=11" alt="Avatar" class="avatar">
+        <div class="user-info"><span class="user-name" id="userNameDisplay">Loading...</span><span class="user-role">Landlord</span></div>
+        <i class="ph ph-caret-down" style="color:var(--text-secondary);font-size:0.875rem;margin-left:0.25rem"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard-body">
+    <div class="dashboard-header">
+      <div><h1 class="page-title">Dashboard Overview</h1><p class="page-subtitle">Your enterprise portfolio performance, live from the database.</p></div>
+      <div class="date-filter" id="dateFilterBtn" style="cursor:pointer"><i class="ph ph-calendar-blank"></i><span id="dateFilterText">Last 30 Days</span><i class="ph ph-caret-down"></i></div>
+    </div>
+
+    <!-- Primary KPIs -->
+    <div class="kpi-grid">
+      <div class="card kpi-card">
+        <div class="kpi-header"><span class="kpi-title">Portfolio Value</span><div class="kpi-icon icon-blue"><i class="ph ph-bank"></i></div></div>
+        <div class="kpi-value" id="statPortfolio">—</div>
+        <div class="kpi-footer"><span class="trend up"><i class="ph ph-trend-up"></i> Live</span><span class="trend-text">from DB</span></div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-header"><span class="kpi-title">Monthly Revenue</span><div class="kpi-icon icon-green"><i class="ph ph-money"></i></div></div>
+        <div class="kpi-value" id="statMonthlyRevenue">—</div>
+        <div class="kpi-footer"><span class="trend up"><i class="ph ph-trend-up"></i> This month</span></div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-header"><span class="kpi-title">Total Tenants</span><div class="kpi-icon icon-purple"><i class="ph ph-users"></i></div></div>
+        <div class="kpi-value" id="statTenants">—</div>
+        <div class="kpi-footer"><span class="trend-text">Active leases</span></div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-header"><span class="kpi-title">Pending Maintenance</span><div class="kpi-icon icon-yellow"><i class="ph ph-wrench"></i></div></div>
+        <div class="kpi-value" id="statMaintenance">—</div>
+        <div class="kpi-footer"><span class="trend-text">Needs attention</span></div>
+      </div>
+    </div>
+
+    <!-- Secondary KPIs -->
+    <div class="kpi-grid">
+      <div class="card kpi-card">
+        <div class="kpi-header"><span class="kpi-title">Total Properties</span><div class="kpi-icon icon-blue"><i class="ph ph-house-line"></i></div></div>
+        <div class="kpi-value" id="statProperties">—</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-header"><span class="kpi-title">Occupancy Rate</span><div class="kpi-icon icon-green"><i class="ph ph-door-open"></i></div></div>
+        <div class="kpi-value" id="statOccupancy">—</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-header"><span class="kpi-title">Net Op. Income</span><div class="kpi-icon icon-green"><i class="ph ph-chart-polar"></i></div></div>
+        <div class="kpi-value" id="statNOI">—</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-header"><span class="kpi-title">Total Revenue (YTD)</span><div class="kpi-icon icon-blue"><i class="ph ph-chart-line-up"></i></div></div>
+        <div class="kpi-value" id="statTotalRevenue">—</div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-grid">
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Revenue vs Costs (Monthly)</h3></div>
+        <div class="chart-container"><canvas id="revenueChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Units by Property</h3></div>
+        <div class="chart-container"><canvas id="portfolioChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Bottom Grid -->
+    <div class="bottom-grid">
+      <div class="card" style="padding:0">
+        <div class="card-header" style="padding:1.5rem 1.5rem 0">
+          <h3 class="card-title">Quick Stats</h3>
+        </div>
+        <div style="padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="stat-mini"><i class="ph ph-car" style="color:var(--accent-info)"></i><div><div id="statVehicles" style="font-size:1.5rem;font-weight:700">—</div><div style="font-size:0.75rem;color:var(--text-muted)">Vehicles</div></div></div>
+          <div class="stat-mini"><i class="ph ph-toolbox" style="color:var(--accent-purple)"></i><div><div id="statEquipment" style="font-size:1.5rem;font-weight:700">—</div><div style="font-size:0.75rem;color:var(--text-muted)">Equipment</div></div></div>
+        </div>
+        <div style="padding:0 1.5rem 1.5rem">
+          <a href="properties.html" class="action-btn" style="width:100%;justify-content:center;background:linear-gradient(135deg,var(--accent-primary),var(--accent-purple));color:white;border:none;text-decoration:none">
+            <i class="ph ph-plus"></i> Add Property
+          </a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Recent Activity</h3></div>
+        <div class="activity-list" id="activityList" style="min-height:200px">
+          <div style="text-align:center;padding:2rem;color:var(--text-muted)"><i class="ph ph-spinner" style="animation:spin 1s linear infinite;font-size:1.5rem"></i></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/landlord.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+<script src="../assets/js/overview.js"></script>
+<style>
+.stat-mini{display:flex;align-items:center;gap:0.75rem}
+.stat-mini i{font-size:1.75rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</body>
+</html>

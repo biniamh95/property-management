@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexAsset - Enterprise Property Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <style>
+        :root {
+            --landing-bg: #030712;
+            --landing-text: #f9fafb;
+            --landing-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--landing-bg);
+            color: var(--landing-text);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Ambient Background */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -10;
+            overflow: hidden;
+            background: linear-gradient(to bottom, rgba(3, 7, 18, 0.5) 0%, rgba(3, 7, 18, 0.95) 100%),
+                url('assets/img/hero_bg.png');
+            background-size: cover;
+            background-position: center;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(3, 7, 18, 0.5);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo i {
+            color: var(--accent-primary);
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--landing-text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9375rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.6rem 1.25rem;
+            border-radius: 9999px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
+            color: white;
+            padding: 0.6rem 1.25rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .badge {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: var(--accent-primary-light);
+            padding: 0.35rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff, var(--landing-muted));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--landing-muted);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .hero-cta .btn-primary {
+            padding: 1rem 2.5rem;
+            font-size: 1.125rem;
+        }
+
+        /* ---- NEW LANDING PAGE SECTIONS CSS ---- */
+
+        .section-padding {
+            padding: 8rem 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, var(--landing-muted));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--landing-muted);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto 4rem auto;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-icon.blue {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+
+        .feature-icon.purple {
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+        }
+
+        .feature-icon.green {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .feature-icon.orange {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--landing-text);
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-card p {
+            color: var(--landing-muted);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Benefits Section */
+        .benefits-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefit-row {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 6rem;
+        }
+
+        .benefit-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .benefit-content {
+            flex: 1;
+        }
+
+        .benefit-content h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--landing-text);
+        }
+
+        .benefit-content p {
+            color: var(--landing-muted);
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .benefit-list {
+            list-style: none;
+        }
+
+        .benefit-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--landing-text);
+        }
+
+        .benefit-list i {
+            color: var(--accent-primary);
+            background: rgba(99, 102, 241, 0.1);
+            padding: 0.25rem;
+            border-radius: 50%;
+        }
+
+        .benefit-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .benefit-image img {
+            width: 100%;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .benefit-image::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            bottom: 20px;
+            left: 20px;
+            border: 2px solid rgba(99, 102, 241, 0.2);
+            border-radius: 16px;
+            z-index: -1;
+        }
+
+        .benefit-row:nth-child(even) .benefit-image::after {
+            right: 20px;
+            left: -20px;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 3rem;
+            color: rgba(99, 102, 241, 0.1);
+        }
+
+        .stars {
+            color: #f59e0b;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .testimonial-text {
+            color: var(--landing-text);
+            font-size: 1.05rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            color: var(--landing-text);
+            margin-bottom: 0.1rem;
+        }
+
+        .author-info p {
+            font-size: 0.875rem;
+            color: var(--landing-muted);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background: #02040a;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 4rem 5% 2rem 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand p {
+            color: var(--landing-muted);
+            margin-top: 1rem;
+            max-width: 300px;
+            font-size: 0.9375rem;
+        }
+
+        .footer-col h4 {
+            color: var(--landing-text);
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col ul a {
+            color: var(--landing-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+            font-size: 0.9375rem;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--accent-primary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--landing-muted);
+            font-size: 0.875rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: var(--landing-muted);
+            font-size: 1.25rem;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: var(--landing-text);
+        }
+
+        /* Scroll Animation Utility Classes */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+
+            .benefit-row,
+            .benefit-row:nth-child(even) {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .nav-links a:not(.btn-glass):not(.btn-primary) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <nav>
+        <div class="logo">
+            <i class="ph-fill ph-buildings"></i>
+            ApexAsset
+        </div>
+        <div class="nav-links">
+            <a href="login.html" style="margin-right: 1rem;">Sign In</a>
+            <a href="register.html" class="btn-primary">Get Started</a>
+        </div>
+    </nav>
+
+    <main class="hero">
+        <div class="badge">Next Generation OS for Real Estate v2.0</div>
+        <h1>Elevate your property portfolio.</h1>
+        <p>ApexAsset is the premier cloud platform uniting tenant management, financial tracking, and maintenance
+            operations into one beautifully dynamic experience.</p>
+
+        <div class="hero-cta">
+            <a href="login.html" class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1.125rem;">View Live
+                Demo</a>
+            <a href="register.html"
+                style="color: var(--landing-muted); font-weight: 500; text-decoration: none; padding: 1rem; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s;"
+                onmouseover="this.style.color='white'" onmouseout="this.style.color='var(--landing-muted)'">
+                Start free trial <i class="ph ph-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="app-preview">
+            <!-- Mock UI Elements inside preview to make it look active -->
+            <div style="padding: 1.5rem; display: flex; gap: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <div style="width: 12px; height: 12px; border-radius: 50%; background: #ef4444;"></div>
+                <div style="width: 12px; height: 12px; border-radius: 50%; background: #f59e0b;"></div>
+                <div style="width: 12px; height: 12px; border-radius: 50%; background: #10b981;"></div>
+            </div>
+            <div style="padding: 3rem; display: flex; gap: 2rem;">
+                <div style="width: 250px; display: flex; flex-direction: column; gap: 1rem;">
+                    <div style="height: 30px; background: rgba(255,255,255,0.05); border-radius: 8px;"></div>
+                    <div style="height: 30px; background: rgba(255,255,255,0.05); border-radius: 8px;"></div>
+                    <div style="height: 30px; background: rgba(255,255,255,0.05); border-radius: 8px;"></div>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 2rem;">
+                    <div style="display: flex; gap: 1rem;">
+                        <div
+                            style="height: 120px; flex: 1; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 16px;">
+                        </div>
+                        <div
+                            style="height: 120px; flex: 1; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 16px;">
+                        </div>
+                        <div
+                            style="height: 120px; flex: 1; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 16px;">
+                        </div>
+                    </div>
+                    <div
+                        style="height: 200px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Services / Features Section -->
+    <section id="features" class="section-padding" style="background: rgba(3, 7, 18, 0.98);">
+        <div class="scroll-animate">
+            <h2 class="section-title">Everything you need to scale</h2>
+            <p class="section-subtitle">A comprehensive suite of tools designed to replace your fragmented spreadsheets
+                and legacy software.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card scroll-animate">
+                <div class="feature-icon blue">
+                    <i class="ph ph-buildings"></i>
+                </div>
+                <h3>Asset Management</h3>
+                <p>Track commercial and residential properties, vehicle fleets, and heavy equipment from a single
+                    unified dashboard.</p>
+            </div>
+
+            <div class="feature-card scroll-animate">
+                <div class="feature-icon green">
+                    <i class="ph ph-chart-line-up"></i>
+                </div>
+                <h3>Financial Intelligence</h3>
+                <p>Automate rent collection, monitor lease expirations, and generate detailed ROI and valuation reports
+                    instantly.</p>
+            </div>
+
+            <div class="feature-card scroll-animate">
+                <div class="feature-icon orange">
+                    <i class="ph ph-wrench"></i>
+                </div>
+                <h3>Maintenance Hub</h3>
+                <p>Allow tenants to submit work orders, prioritize urgent repairs, and dispatch vendors seamlessly via
+                    SMS.</p>
+            </div>
+
+            <div class="feature-card scroll-animate">
+                <div class="feature-icon purple">
+                    <i class="ph ph-users"></i>
+                </div>
+                <h3>Tenant Portals</h3>
+                <p>Provide a premium, white-labeled experience for your tenants to pay rent, view documents, and request
+                    help.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section-padding" style="background: var(--landing-bg);">
+        <div class="benefits-container">
+            <div class="benefit-row scroll-animate">
+                <div class="benefit-content">
+                    <h3>Enterprise-Grade Security</h3>
+                    <p>Protect your sensitive financial data and tenant records with military-grade encryption and
+                        granular role-based access control.</p>
+                    <ul class="benefit-list">
+                        <li><i class="ph ph-check-circle"></i> SOC 2 Type II Compliant</li>
+                        <li><i class="ph ph-check-circle"></i> End-to-end Data Encryption</li>
+                        <li><i class="ph ph-check-circle"></i> Two-Factor Authentication</li>
+                    </ul>
+                </div>
+                <div class="benefit-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
+                        alt="Security Dashboard">
+                </div>
+            </div>
+
+            <div class="benefit-row scroll-animate">
+                <div class="benefit-content">
+                    <h3>Actionable Analytics</h3>
+                    <p>Stop guessing and start scaling. Our dynamic reporting engine transforms your raw property data
+                        into beautiful, actionable insights.</p>
+                    <ul class="benefit-list">
+                        <li><i class="ph ph-check-circle"></i> Real-time Occupancy Metrics</li>
+                        <li><i class="ph ph-check-circle"></i> Predictive Maintenance AI</li>
+                        <li><i class="ph ph-check-circle"></i> Automated PDF Exports</li>
+                    </ul>
+                </div>
+                <div class="benefit-image">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop"
+                        alt="Analytics Dashboard">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-padding" style="background: rgba(3, 7, 18, 0.98);">
+        <div class="scroll-animate">
+            <h2 class="section-title">Trusted by industry leaders</h2>
+            <p class="section-subtitle">See what enterprise property managers are saying about the ApexAsset experience.
+            </p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card scroll-animate">
+                <i class="ph-fill ph-quotes quote-icon"></i>
+                <div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                        class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                <p class="testimonial-text">"ApexAsset replaced four different legacy systems for us. The automated rent
+                    reconciliation alone saves our accounting team 40 hours a week."</p>
+                <div class="author">
+                    <img src="https://i.pravatar.cc/150?img=68" alt="Sarah J.">
+                    <div class="author-info">
+                        <h4>Sarah Jenkins</h4>
+                        <p>VP of Operations, Skyline Holdings</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card scroll-animate">
+                <i class="ph-fill ph-quotes quote-icon"></i>
+                <div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                        class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                <p class="testimonial-text">"The maintenance hub is a game changer. Tenants submit photos from their
+                    phones, and we dispatch vendors instantly. Total visibility."</p>
+                <div class="author">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="Marcus T.">
+                    <div class="author-info">
+                        <h4>Marcus Thorne</h4>
+                        <p>Director of Property Management</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card scroll-animate">
+                <i class="ph-fill ph-quotes quote-icon"></i>
+                <div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                        class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                <p class="testimonial-text">"Tracking our vehicle fleet alongside our commercial real estate portfolio
+                    in one dashboard is something no other software could offer."</p>
+                <div class="author">
+                    <img src="https://i.pravatar.cc/150?img=44" alt="Elena R.">
+                    <div class="author-info">
+                        <h4>Elena Rodriguez</h4>
+                        <p>CFO, Metro Logistics & Real Estate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding cta-section">
+        <div class="cta-content scroll-animate">
+            <h2 class="section-title">Ready to modernize your operations?</h2>
+            <p style="color: var(--landing-muted); font-size: 1.125rem; margin-bottom: 2rem;">Join thousands of property
+                managers who have upgraded their portfolios to ApexAsset.</p>
+            <a href="register.html" class="btn-primary" style="padding: 1rem 3rem; font-size: 1.125rem;">Create Free
+                Account</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="ph-fill ph-buildings"></i>
+                    ApexAsset
+                </div>
+                <p>The enterprise-grade property management operating system. Built for scale, designed for simplicity.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Integrations</a></li>
+                    <li><a href="#">Changelog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="pages/help.html">Help Center</a></li>
+                    <li><a href="#">API Documentation</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Community</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ApexAsset Management. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="ph-fill ph-twitter-logo"></i></a>
+                <a href="#"><i class="ph-fill ph-linkedin-logo"></i></a>
+                <a href="#"><i class="ph-fill ph-github-logo"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/landing.js"></script>
+</body>
+
+</html>

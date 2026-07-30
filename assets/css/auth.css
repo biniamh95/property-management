@@ -1,0 +1,199 @@
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background-color: var(--bg-body);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Dynamic Animated Background Blobs */
+.auth-container::before,
+.auth-container::after {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    opacity: 0.5;
+    animation: authBlobFloat 20s infinite alternate ease-in-out;
+}
+
+.auth-container::before {
+    background: var(--accent-primary-light);
+    top: -100px;
+    left: -100px;
+}
+
+.auth-container::after {
+    background: var(--accent-purple-light);
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -10s;
+}
+
+[data-theme="dark"] .auth-container::before {
+    background: rgba(79, 70, 229, 0.2);
+}
+[data-theme="dark"] .auth-container::after {
+    background: rgba(139, 92, 246, 0.2);
+}
+
+@keyframes authBlobFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(50px, -50px) scale(1.1); }
+    66% { transform: translate(-30px, 40px) scale(0.9); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+.auth-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    width: 100%;
+    max-width: 440px;
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--glass-border);
+    padding: 3rem 2.5rem;
+    position: relative;
+    z-index: 1;
+    animation: authCardIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes authCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.auth-header .logo-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-purple) 100%);
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    color: white;
+    font-size: 2rem;
+    box-shadow: 0 12px 24px var(--primary-glow);
+    animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+.auth-header h1 {
+    font-size: 1.75rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.auth-header p {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+}
+
+/* Staggered form field animations */
+.auth-card form .form-group {
+    opacity: 0;
+    animation: slideUpFade 0.5s ease forwards;
+}
+.auth-card form .form-group:nth-child(1) { animation-delay: 0.3s; }
+.auth-card form .form-group:nth-child(2) { animation-delay: 0.38s; }
+.auth-card form .form-group:nth-child(3) { animation-delay: 0.46s; }
+.auth-card form .form-group:nth-child(4) { animation-delay: 0.54s; }
+.auth-card form .form-group:nth-child(5) { animation-delay: 0.62s; }
+.auth-card form .form-group:nth-child(6) { animation-delay: 0.70s; }
+.auth-card form button {
+    opacity: 0;
+    animation: slideUpFade 0.5s ease forwards 0.78s;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards 0.9s;
+}
+
+.auth-footer a {
+    font-weight: 600;
+    color: var(--accent-primary);
+}
+.auth-footer a:hover {
+    color: var(--accent-primary-hover);
+}
+
+/* ── Shake on bad login ───────────────────────────────────── */
+@keyframes authShake {
+  0%,100% { transform: translateX(0); }
+  20%     { transform: translateX(-8px); }
+  40%     { transform: translateX(8px); }
+  60%     { transform: translateX(-5px); }
+  80%     { transform: translateX(5px); }
+}
+.auth-card.shake { animation: authShake 0.4s ease; }
+
+/* ── btn-block ────────────────────────────────────────────── */
+.btn.btn-primary.btn-block,
+.btn-block {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.925rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 15px rgba(79,70,229,0.35);
+  margin-top: 0.5rem;
+}
+.btn-block:hover {
+  box-shadow: 0 6px 20px rgba(79,70,229,0.5);
+  transform: translateY(-1px);
+}
+.btn-block:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Missing keyframes ───────────────────────────────────── */
+@keyframes scaleIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+@keyframes slideUpFade {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

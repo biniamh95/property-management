@@ -1,0 +1,32 @@
+/* ============================================================
+   Settings Page
+   ============================================================ */
+
+/* Panels hidden by default, shown via .active class */
+.settings-panel          { display: none; }
+.settings-panel.active   { display: block; animation: fadeInPanel 0.2s ease; }
+
+@keyframes fadeInPanel {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Tab hover state */
+.settings-tab:hover {
+  background: var(--bg-main) !important;
+}
+
+/* Active tab accent */
+.settings-tab.active {
+  background: var(--accent-primary-light) !important;
+  color: var(--accent-primary) !important;
+  font-weight: 600;
+}
+
+/* Two-column layout responsive */
+@media (max-width: 768px) {
+  .settings-tab {
+    font-size: 0.82rem;
+    padding: 0.625rem 0.75rem !important;
+  }
+}

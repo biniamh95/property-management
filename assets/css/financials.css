@@ -1,0 +1,11 @@
+/* ============================================================
+   Financials Page
+   ============================================================ */
+#cashFlowChart, #noiChart { width: 100% !important; }
+
+/* Year selector */
+#yearSelect { min-width: 100px; }
+
+/* Overdue KPI highlight */
+#statOverdueAmount { color: var(--accent-danger); }
+#statOverdueCount  { color: var(--accent-warning); }

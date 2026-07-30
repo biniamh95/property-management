@@ -1,0 +1,18 @@
+/* ============================================================
+   Overview Page
+   ============================================================ */
+.activity-list { min-height: 180px; }
+
+/* Chart container override for overview */
+#revenueChart, #portfolioChart { width: 100% !important; }
+
+/* Stat mini blocks */
+.stat-mini {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem;
+  background: var(--bg-main);
+  border-radius: var(--radius-md);
+}
+.stat-mini i { font-size: 2rem; }

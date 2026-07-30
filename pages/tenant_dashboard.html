@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Dashboard — ApexAsset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="../assets/css/tenant.css">
+</head>
+<body>
+<div class="tenant-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="tenant-sidebar">
+    <div class="sidebar-header">
+      <div class="logo"><div class="logo-icon"><i class="ph-fill ph-buildings"></i></div><span>ApexAsset</span></div>
+    </div>
+    <div class="tenant-nav">
+      <button class="nav-tab active" data-target="overview"><i class="ph ph-squares-four"></i> Overview</button>
+      <button class="nav-tab" data-target="payments"><i class="ph ph-money"></i> Payments</button>
+      <button class="nav-tab" data-target="maintenance"><i class="ph ph-wrench"></i> Maintenance</button>
+      <button class="nav-tab" data-target="messages"><i class="ph ph-chat-circle-text"></i> Messages</button>
+    </div>
+    <div class="tenant-sidebar-footer">
+      <div class="user-mini">
+        <div class="user-mini-avatar" id="userInitial">?</div>
+        <div><div class="user-mini-name" id="userNameDisplay">Loading...</div><div class="user-mini-role">Tenant</div></div>
+      </div>
+      <a href="#" id="logoutBtn" class="logout-link"><i class="ph ph-sign-out"></i> Logout</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="tenant-main">
+
+    <!-- Top bar -->
+    <header class="tenant-topbar">
+      <div style="display:flex;align-items:center;gap:1rem">
+        <h2 id="pageTitleBar" style="font-size:1.1rem;font-weight:700">Overview</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.5rem">
+        <button class="icon-btn" id="themeToggle"><i class="ph ph-moon"></i></button>
+        <button class="icon-btn" id="notifBtn"><i class="ph ph-bell"></i><span class="badge" id="notifBadge" style="display:none"></span></button>
+      </div>
+    </header>
+
+    <!-- OVERVIEW SECTION -->
+    <section id="overview" class="dash-section active">
+      <div class="tenant-body">
+        <div class="welcome-banner">
+          <div>
+            <h1 style="font-size:1.5rem;font-weight:800;margin-bottom:0.25rem">Welcome back, <span id="welcomeName">Tenant</span>!</h1>
+            <p style="opacity:0.85;font-size:0.9rem">Here's a summary of your tenancy.</p>
+          </div>
+          <i class="ph ph-house-line" style="font-size:3rem;opacity:0.3"></i>
+        </div>
+
+        <!-- KPIs -->
+        <div class="tenant-kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-header"><span class="kpi-title">Monthly Rent</span><div class="kpi-icon icon-green"><i class="ph ph-money"></i></div></div>
+            <div class="kpi-value" id="myRent">—</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-header"><span class="kpi-title">Outstanding Balance</span><div class="kpi-icon icon-yellow"><i class="ph ph-currency-dollar"></i></div></div>
+            <div class="kpi-value" id="myBalance">—</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-header"><span class="kpi-title">Open Requests</span><div class="kpi-icon icon-purple"><i class="ph ph-wrench"></i></div></div>
+            <div class="kpi-value" id="myMaintOpen">—</div>
+          </div>
+        </div>
+
+        <!-- Unit Card -->
+        <div class="card unit-card">
+          <div class="unit-card-header">
+            <div>
+              <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.2rem">My Unit</h3>
+              <p style="font-size:0.8rem;color:var(--text-muted)">Current tenancy details</p>
+            </div>
+            <i class="ph ph-door-open" style="font-size:2rem;color:var(--accent-primary)"></i>
+          </div>
+          <div class="unit-details-grid">
+            <div class="unit-detail"><span class="unit-detail-label"><i class="ph ph-buildings"></i> Property</span><span class="unit-detail-value" id="myProperty">—</span></div>
+            <div class="unit-detail"><span class="unit-detail-label"><i class="ph ph-door"></i> Unit</span><span class="unit-detail-value" id="myUnit">—</span></div>
+            <div class="unit-detail"><span class="unit-detail-label"><i class="ph ph-map-pin"></i> Address</span><span class="unit-detail-value" id="myAddress">—</span></div>
+            <div class="unit-detail"><span class="unit-detail-label"><i class="ph ph-bed"></i> Specs</span><span class="unit-detail-value" id="myBeds">—</span></div>
+            <div class="unit-detail"><span class="unit-detail-label"><i class="ph ph-arrows-out"></i> Area</span><span class="unit-detail-value" id="mySqft">—</span></div>
+            <div class="unit-detail"><span class="unit-detail-label"><i class="ph ph-calendar"></i> Lease Period</span><span class="unit-detail-value" id="myLease">—</span></div>
+          </div>
+          <div style="margin-top:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap">
+            <button id="payRentBtn" class="action-btn btn-primary" onclick="switchTab('payments')" style="display:none"><i class="ph ph-money"></i> Make a Payment</button>
+            <button class="action-btn" onclick="switchTab('maintenance')"><i class="ph ph-wrench"></i> Submit Maintenance</button>
+            <button class="action-btn" onclick="switchTab('messages')"><i class="ph ph-chat-circle-text"></i> Message Landlord</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENTS SECTION -->
+    <section id="payments" class="dash-section">
+      <div class="tenant-body">
+        <div class="section-topbar">
+          <div><h2 class="page-title">Payments</h2><p class="page-subtitle">Your rent payment history and upcoming dues.</p></div>
+          <button class="action-btn btn-primary" onclick="togglePayForm()"><i class="ph ph-plus"></i> Pay Rent</button>
+        </div>
+
+        <!-- Pay form -->
+        <div id="paymentFormWrap" class="card" style="display:none;margin-bottom:1.5rem;border:2px solid var(--accent-primary)">
+          <h4 style="margin-bottom:1rem;font-size:0.95rem;font-weight:700"><i class="ph ph-credit-card"></i> Record a Payment</h4>
+          <form id="submitPaymentForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Amount ($) *</label>
+                <input type="number" name="amount" id="paymentAmount" class="form-control" step="0.01" min="0.01" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Payment Method</label>
+                <select name="payment_method" class="form-control">
+                  <option value="cash">Cash</option>
+                  <option value="bank_transfer">Bank Transfer</option>
+                  <option value="card">Card</option>
+                  <option value="mobile_money">Mobile Money</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Reference / Receipt #</label>
+                <input type="text" name="reference" class="form-control" placeholder="Optional">
+              </div>
+            </div>
+            <div style="display:flex;gap:0.75rem;margin-top:0.5rem">
+              <button type="submit" class="action-btn btn-primary"><i class="ph ph-check"></i> Submit Payment</button>
+              <button type="button" class="action-btn btn-ghost" onclick="togglePayForm(false)">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" style="padding:0">
+          <div class="table-responsive">
+            <table class="premium-table" id="paymentsTable">
+              <thead><tr><th>#</th><th>Date</th><th>Amount</th><th>Type</th><th>Status</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAINTENANCE SECTION -->
+    <section id="maintenance" class="dash-section">
+      <div class="tenant-body">
+        <div class="section-topbar">
+          <div><h2 class="page-title">Maintenance</h2><p class="page-subtitle">Submit and track your maintenance requests.</p></div>
+          <button class="action-btn btn-primary" onclick="toggleMaintForm()"><i class="ph ph-plus"></i> New Request</button>
+        </div>
+
+        <!-- Maintenance form -->
+        <div id="maintenanceFormWrap" class="card" style="display:none;margin-bottom:1.5rem;border:2px solid var(--accent-warning)">
+          <h4 style="margin-bottom:1rem;font-size:0.95rem;font-weight:700"><i class="ph ph-wrench"></i> Submit Maintenance Request</h4>
+          <form id="submitMaintenanceForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Title *</label>
+                <input type="text" name="title" class="form-control" required placeholder="e.g. Leaking Kitchen Faucet">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Priority</label>
+                <select name="priority" class="form-control">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                  <option value="urgent">Urgent</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category</label>
+                <select name="category" class="form-control">
+                  <option value="plumbing">Plumbing</option>
+                  <option value="electrical">Electrical</option>
+                  <option value="hvac">HVAC</option>
+                  <option value="appliance">Appliance</option>
+                  <option value="structural">Structural</option>
+                  <option value="cleaning">Cleaning</option>
+                  <option value="pest">Pest</option>
+                  <option value="other" selected>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Description *</label>
+              <textarea name="issue" class="form-control" rows="3" required placeholder="Describe the issue in detail..."></textarea>
+            </div>
+            <div style="display:flex;gap:0.75rem">
+              <button type="submit" class="action-btn btn-primary"><i class="ph ph-paper-plane-tilt"></i> Submit Request</button>
+              <button type="button" class="action-btn btn-ghost" onclick="toggleMaintForm(false)">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" style="padding:0">
+          <div class="table-responsive">
+            <table class="premium-table" id="tenantMaintenanceTable">
+              <thead><tr><th>#</th><th>Title</th><th>Priority</th><th>Status</th><th>Assigned To</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MESSAGES SECTION -->
+    <section id="messages" class="dash-section">
+      <div class="messages-layout">
+        <div class="chat-sidebar-panel">
+          <div class="chat-sidebar-header"><h4><i class="ph ph-users"></i> Contacts</h4></div>
+          <div id="contactList"></div>
+        </div>
+        <div class="chat-main-panel">
+          <div class="chat-header"><h4 id="chatTitle" style="font-weight:700">Select a contact</h4></div>
+          <div class="chat-messages" id="chatMessages">
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text-muted)">
+              <i class="ph ph-chat-circle-text" style="font-size:3rem;margin-bottom:0.75rem"></i>
+              <p>Select a contact to start chatting</p>
+            </div>
+          </div>
+          <form id="sendMessageForm" class="chat-input-form">
+            <input type="text" id="messageInput" class="form-control" placeholder="Type a message..." autocomplete="off">
+            <button type="submit" class="action-btn btn-primary" style="flex-shrink:0"><i class="ph ph-paper-plane-tilt"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/messages.js"></script>
+<script src="../assets/js/tenant.js"></script>
+<script>
+// Theme toggle
+document.getElementById('themeToggle')?.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('apex_theme', next);
+  document.querySelector('#themeToggle i').className = next === 'dark' ? 'ph ph-sun' : 'ph ph-moon';
+});
+const savedTheme = localStorage.getItem('apex_theme') || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+document.querySelector('#themeToggle i') && (document.querySelector('#themeToggle i').className = savedTheme === 'dark' ? 'ph ph-sun' : 'ph ph-moon');
+
+// Logout
+document.getElementById('logoutBtn')?.addEventListener('click', async e => {
+  e.preventDefault();
+  await API.logout();
+  window.location.href = '../login.html';
+});
+
+// Update welcome name
+document.addEventListener('DOMContentLoaded', () => {
+  const wn = document.getElementById('welcomeName');
+  const in_ = document.getElementById('userInitial');
+  API.checkAuth().then(auth => {
+    if (auth.authenticated) {
+      if (wn) wn.textContent = auth.user.name.split(' ')[0];
+      if (in_) in_.textContent = auth.user.name[0].toUpperCase();
+    }
+  });
+});
+
+// Tab helper
+function switchTab(tabName) {
+  const btn = document.querySelector(`.nav-tab[data-target="${tabName}"]`);
+  if (btn) btn.click();
+}
+
+// Page title sync
+document.querySelectorAll('.nav-tab').forEach(t => {
+  t.addEventListener('click', () => {
+    const title = document.getElementById('pageTitleBar');
+    if (title) title.textContent = t.textContent.trim();
+  });
+});
+</script>
+</body>
+</html>

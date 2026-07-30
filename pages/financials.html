@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Financials — ApexAsset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link rel="stylesheet" href="../assets/css/variables.css">
+<script>!function(){var t=localStorage.getItem("apex_theme")||"light";document.documentElement.setAttribute("data-theme",t)}()</script>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+<link rel="stylesheet" href="../assets/css/financials.css">
+</head>
+<body>
+<div class="app-container">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><div class="logo"><div class="logo-icon"><i class="ph-fill ph-buildings"></i></div><span>ApexAsset</span></div></div>
+  <div class="sidebar-menu">
+    <div class="menu-label">Overview</div>
+    <a href="overview.html" class="menu-item nav-item"><i class="ph ph-squares-four"></i> Dashboard</a>
+    <a href="analytics.html" class="menu-item nav-item"><i class="ph ph-chart-line-up"></i> Analytics</a>
+    <a href="financials.html" class="menu-item nav-item"><i class="ph ph-wallet"></i> Financials</a>
+    <div class="menu-label">Asset Management</div>
+    <a href="properties.html" class="menu-item nav-item"><i class="ph ph-house-line"></i> Properties</a>
+    <a href="vehicles.html" class="menu-item nav-item"><i class="ph ph-car"></i> Vehicles</a>
+    <a href="equipment.html" class="menu-item nav-item"><i class="ph ph-wrench"></i> Equipment</a>
+    <div class="menu-label">People & Operations</div>
+    <a href="tenants.html" class="menu-item nav-item"><i class="ph ph-users"></i> Tenants</a>
+    <a href="maintenance.html" class="menu-item nav-item"><i class="ph ph-toolbox"></i> Maintenance</a>
+    <div class="menu-label">System</div>
+    <a href="reports.html" class="menu-item nav-item"><i class="ph ph-file-text"></i> Reports</a>
+    <a href="settings.html" class="menu-item nav-item"><i class="ph ph-gear"></i> Settings</a>
+  </div>
+  <div class="sidebar-footer">
+    <a href="help.html" class="menu-item"><i class="ph ph-question"></i> Help Center</a>
+    <a href="#" class="menu-item" id="logoutBtn" style="color:#ef4444"><i class="ph ph-sign-out"></i> Logout</a>
+  </div>
+</aside>
+<main class="main-content">
+  <header class="top-header">
+    <div class="header-left">
+      <button class="menu-toggle" id="sidebarToggle"><i class="ph ph-list"></i></button>
+      <div class="search-bar"><i class="ph ph-magnifying-glass"></i><input type="text" placeholder="Search transactions..."></div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="themeToggle"><i class="ph ph-moon"></i></button>
+      <button class="icon-btn"><i class="ph ph-chat-circle-text"></i></button>
+      <button class="icon-btn" id="notifBtn"><i class="ph ph-bell"></i><span class="badge" style="display:none"></span></button>
+      <div class="user-profile">
+        <img src="https://i.pravatar.cc/150?img=11" alt="Avatar" class="avatar">
+        <div class="user-info"><span class="user-name" id="userNameDisplay">Loading...</span><span class="user-role">Landlord</span></div>
+      </div>
+    </div>
+  </header>
+  <div class="dashboard-body">
+    <div class="dashboard-header">
+      <div><h1 class="page-title">Financials</h1><p class="page-subtitle">Real revenue, costs, and net operating income from your database.</p></div>
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <label style="font-size:0.85rem;color:var(--text-muted)">Year:</label>
+        <select id="yearSelect" class="form-control" style="width:auto">
+          <option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option>
+        </select>
+      </div>
+    </div>
+    <!-- KPIs -->
+    <div class="kpi-grid" style="grid-template-columns:repeat(5,1fr)">
+      <div class="card kpi-card"><div class="kpi-header"><span class="kpi-title">Total Revenue</span><div class="kpi-icon icon-green"><i class="ph ph-money"></i></div></div><div class="kpi-value" id="statTotalRevenue">—</div></div>
+      <div class="card kpi-card"><div class="kpi-header"><span class="kpi-title">Total Costs</span><div class="kpi-icon icon-red"><i class="ph ph-arrow-down"></i></div></div><div class="kpi-value" id="statTotalCosts">—</div></div>
+      <div class="card kpi-card"><div class="kpi-header"><span class="kpi-title">Net Op. Income</span><div class="kpi-icon icon-blue"><i class="ph ph-chart-polar"></i></div></div><div class="kpi-value" id="statNOI">—</div></div>
+      <div class="card kpi-card"><div class="kpi-header"><span class="kpi-title">Overdue Payments</span><div class="kpi-icon icon-yellow"><i class="ph ph-warning"></i></div></div><div class="kpi-value" id="statOverdueCount">—</div></div>
+      <div class="card kpi-card"><div class="kpi-header"><span class="kpi-title">Overdue Amount</span><div class="kpi-icon icon-red"><i class="ph ph-currency-dollar"></i></div></div><div class="kpi-value" id="statOverdueAmount">—</div></div>
+    </div>
+    <!-- Charts -->
+    <div class="card" style="margin-bottom:1rem">
+      <div class="card-header"><h3 class="card-title">Cash Flow — Revenue vs Maintenance Costs</h3></div>
+      <div class="chart-container" style="height:300px"><canvas id="cashFlowChart"></canvas></div>
+    </div>
+    <div class="card" style="margin-bottom:1rem">
+      <div class="card-header"><h3 class="card-title">Monthly NOI Trend</h3></div>
+      <div class="chart-container" style="height:220px"><canvas id="noiChart"></canvas></div>
+    </div>
+    <!-- Transactions Table -->
+    <div class="card" style="padding:0">
+      <div class="card-header" style="padding:1.5rem 1.5rem 0;display:flex;justify-content:space-between;align-items:center">
+        <h3 class="card-title">Recent Transactions</h3>
+        <a href="reports.html" class="action-btn btn-ghost" style="font-size:0.8rem"><i class="ph ph-export"></i> Export</a>
+      </div>
+      <div class="table-responsive" style="margin-top:1.5rem">
+        <table class="premium-table" id="transactionsTable">
+          <thead><tr><th>#</th><th>Date</th><th>Tenant</th><th>Type</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/landlord.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+<script src="../assets/js/financials.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* ============================================================
+   Reports Page
+   ============================================================ */
+.kpi-grid .card[style*="display:flex"] {
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+.kpi-grid .card[style*="display:flex"]:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}

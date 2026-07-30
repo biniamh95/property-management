@@ -1,0 +1,14 @@
+/* ============================================================
+   Properties Page
+   ============================================================ */
+.property-card {
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+.property-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+.property-card-header { border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+
+/* Occupancy bar */
+.progress-bar-wrap { margin-bottom: 0.75rem; }

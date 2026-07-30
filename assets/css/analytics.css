@@ -1,0 +1,12 @@
+/* ============================================================
+   Analytics Page
+   ============================================================ */
+#occupancyChart,
+#revenueTrendChart,
+#maintenanceCategoryChart,
+#maintenanceStatusChart { width: 100% !important; }
+
+.charts-grid .card { overflow: hidden; }
+
+/* Top properties revenue bar */
+#topPropertiesTable td:last-child > div { min-width: 80px; }

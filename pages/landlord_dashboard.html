@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Redirecting — ApexAsset</title>
+<script src="../assets/js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const auth = await API.checkAuth();
+    if (!auth.authenticated) {
+        window.location.href = '../login.html';
+    } else if (auth.user.role === 'landlord') {
+        window.location.href = 'overview.html';
+    } else {
+        const map = { admin:'admin_dashboard.html', tenant:'tenant_dashboard.html', service:'service_dashboard.html' };
+        window.location.href = map[auth.user.role] || '../login.html';
+    }
+});
+</script>
+</head>
+<body style="display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:Inter,sans-serif;background:#f8fafc">
+  <p style="color:#94a3b8">Redirecting…</p>
+</body>
+</html>

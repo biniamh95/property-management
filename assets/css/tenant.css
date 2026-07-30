@@ -1,0 +1,325 @@
+/* ============================================================
+   ApexAsset — Tenant & Service Dashboard Layout
+   ============================================================ */
+
+/* ── Layout ──────────────────────────────────────────────────── */
+.tenant-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-body);
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────── */
+.tenant-sidebar {
+  width: 240px;
+  background: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+  overflow-y: auto;
+}
+
+.tenant-nav {
+  flex: 1;
+  padding: 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: none;
+  color: var(--text-sidebar);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+  width: 100%;
+}
+.nav-tab i { font-size: 1.1rem; flex-shrink: 0; }
+.nav-tab:hover { background: var(--bg-sidebar-hover); color: white; }
+.nav-tab.active {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
+  color: white;
+  box-shadow: 0 4px 12px rgba(79,70,229,0.35);
+}
+
+.tenant-sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.user-mini {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.75rem;
+}
+.user-mini-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.user-mini-name { font-size: 0.82rem; font-weight: 700; color: white; line-height: 1.2; }
+.user-mini-role { font-size: 0.7rem; color: var(--text-muted); }
+.logout-link {
+  display: flex; align-items: center; gap: 0.5rem;
+  color: #ef4444; font-size: 0.82rem; font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+  text-decoration: none;
+}
+.logout-link:hover { background: rgba(239,68,68,0.1); }
+
+/* ── Main Content ────────────────────────────────────────────── */
+.tenant-main {
+  margin-left: 240px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── Top Bar ─────────────────────────────────────────────────── */
+.tenant-topbar {
+  height: 64px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  position: sticky; top: 0; z-index: 40;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Section ─────────────────────────────────────────────────── */
+.dash-section { display: none; flex: 1; }
+.dash-section.active { display: flex; flex-direction: column; flex: 1; }
+
+.tenant-body { padding: 1.5rem; flex: 1; }
+
+.section-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Welcome Banner ─────────────────────────────────────────── */
+.welcome-banner {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-purple) 100%);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem 2rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  position: relative;
+}
+.welcome-banner::before {
+  content: '';
+  position: absolute;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  top: -60px; right: -40px;
+}
+
+/* ── KPI Grid (Tenant) ───────────────────────────────────────── */
+.tenant-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 900px) { .tenant-kpi-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 550px) { .tenant-kpi-grid { grid-template-columns: 1fr; } }
+
+/* ── Unit Card ───────────────────────────────────────────────── */
+.unit-card {
+  margin-bottom: 1.5rem;
+}
+.unit-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+.unit-details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 768px) { .unit-details-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 480px) { .unit-details-grid { grid-template-columns: 1fr; } }
+
+.unit-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.unit-detail-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.unit-detail-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ── Messages Layout ─────────────────────────────────────────── */
+.messages-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  height: calc(100vh - 64px);
+  overflow: hidden;
+}
+@media (max-width: 700px) { .messages-layout { grid-template-columns: 1fr; } }
+
+.chat-sidebar-panel {
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.chat-sidebar-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky; top: 0;
+  background: var(--bg-card); z-index: 1;
+}
+.chat-sidebar-header h4 {
+  font-size: 0.875rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Contact items */
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border-bottom: 1px solid var(--border-light);
+  position: relative;
+}
+.contact-item:hover { background: var(--bg-main); }
+.contact-item.active { background: var(--accent-primary-light); }
+.contact-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.contact-info { flex: 1; min-width: 0; }
+.contact-name { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.contact-role { font-size: 0.72rem; color: var(--text-muted); text-transform: capitalize; }
+.contact-unread {
+  background: var(--accent-danger);
+  color: white;
+  border-radius: 50%;
+  width: 20px; height: 20px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Chat Main */
+.chat-main-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.chat-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-card);
+}
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: var(--bg-body);
+}
+.message-bubble {
+  max-width: 68%;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-lg);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  position: relative;
+}
+.message-sent {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+.message-received {
+  align-self: flex-start;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-bottom-left-radius: 4px;
+}
+.message-time {
+  font-size: 0.65rem;
+  opacity: 0.7;
+  margin-top: 0.25rem;
+  text-align: right;
+}
+.chat-input-form {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+}
+
+/* ── Mobile sidebar ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .tenant-sidebar { transform: translateX(-100%); transition: transform var(--transition-bounce); }
+  .tenant-sidebar.open { transform: translateX(0); }
+  .tenant-main { margin-left: 0; }
+  .messages-layout { grid-template-columns: 1fr; }
+  .chat-sidebar-panel { display: none; }
+}

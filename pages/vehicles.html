@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Vehicles — ApexAsset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link rel="stylesheet" href="../assets/css/variables.css">
+<script>!function(){var t=localStorage.getItem("apex_theme")||"light";document.documentElement.setAttribute("data-theme",t)}()</script>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+<link rel="stylesheet" href="../assets/css/vehicles.css">
+</head>
+<body>
+<div class="app-container">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><div class="logo"><div class="logo-icon"><i class="ph-fill ph-buildings"></i></div><span>ApexAsset</span></div></div>
+  <div class="sidebar-menu">
+    <div class="menu-label">Overview</div>
+    <a href="overview.html" class="menu-item nav-item"><i class="ph ph-squares-four"></i> Dashboard</a>
+    <a href="analytics.html" class="menu-item nav-item"><i class="ph ph-chart-line-up"></i> Analytics</a>
+    <a href="financials.html" class="menu-item nav-item"><i class="ph ph-wallet"></i> Financials</a>
+    <div class="menu-label">Asset Management</div>
+    <a href="properties.html" class="menu-item nav-item"><i class="ph ph-house-line"></i> Properties</a>
+    <a href="vehicles.html" class="menu-item nav-item"><i class="ph ph-car"></i> Vehicles</a>
+    <a href="equipment.html" class="menu-item nav-item"><i class="ph ph-wrench"></i> Equipment</a>
+    <div class="menu-label">People & Operations</div>
+    <a href="tenants.html" class="menu-item nav-item"><i class="ph ph-users"></i> Tenants</a>
+    <a href="maintenance.html" class="menu-item nav-item"><i class="ph ph-toolbox"></i> Maintenance</a>
+    <div class="menu-label">System</div>
+    <a href="reports.html" class="menu-item nav-item"><i class="ph ph-file-text"></i> Reports</a>
+    <a href="settings.html" class="menu-item nav-item"><i class="ph ph-gear"></i> Settings</a>
+  </div>
+  <div class="sidebar-footer">
+    <a href="help.html" class="menu-item"><i class="ph ph-question"></i> Help Center</a>
+    <a href="#" class="menu-item" id="logoutBtn" style="color:#ef4444"><i class="ph ph-sign-out"></i> Logout</a>
+  </div>
+</aside>
+<main class="main-content">
+  <header class="top-header">
+    <div class="header-left">
+      <button class="menu-toggle" id="sidebarToggle"><i class="ph ph-list"></i></button>
+      <div class="search-bar"><i class="ph ph-magnifying-glass"></i><input type="text" placeholder="Search vehicles..."></div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="themeToggle"><i class="ph ph-moon"></i></button>
+      <button class="icon-btn"><i class="ph ph-chat-circle-text"></i></button>
+      <button class="icon-btn" id="notifBtn"><i class="ph ph-bell"></i><span class="badge" style="display:none"></span></button>
+      <div class="user-profile">
+        <img src="https://i.pravatar.cc/150?img=11" alt="Avatar" class="avatar">
+        <div class="user-info"><span class="user-name" id="userNameDisplay">Loading...</span><span class="user-role">Landlord</span></div>
+      </div>
+    </div>
+  </header>
+  <div class="dashboard-body">
+    <div class="dashboard-header">
+      <div><h1 class="page-title">Vehicles</h1><p class="page-subtitle">Manage your fleet assets, insurance, and status.</p></div>
+      <button class="action-btn btn-primary" onclick="openModal('addVehicleModal')"><i class="ph ph-plus"></i> Add Vehicle</button>
+    </div>
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="card kpi-card"><div class="kpi-header"><span class="kpi-title">Total Vehicles</span><div class="kpi-icon icon-blue"><i class="ph ph-car"></i></div></div><div class="kpi-value" id="statTotalVehicles">—</div></div>
+      <div class="card kpi-card"><div class="kpi-header"><span class="kpi-title">Active</span><div class="kpi-icon icon-green"><i class="ph ph-check-circle"></i></div></div><div class="kpi-value" id="statActiveVehicles">—</div></div>
+      <div class="card kpi-card"><div class="kpi-header"><span class="kpi-title">Fleet Value</span><div class="kpi-icon icon-purple"><i class="ph ph-bank"></i></div></div><div class="kpi-value" id="statFleetValue">—</div></div>
+      <div class="card kpi-card"><div class="kpi-header"><span class="kpi-title">Insurance Expiring (30d)</span><div class="kpi-icon icon-yellow"><i class="ph ph-warning"></i></div></div><div class="kpi-value" id="statInsuranceExpiry">—</div></div>
+    </div>
+    <h3 class="card-title" style="margin-bottom:1rem">Fleet Cards</h3>
+    <div class="kpi-grid" id="vehicleCardsGrid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-bottom:2rem"></div>
+    <div class="card" style="padding:0">
+      <div class="card-header" style="padding:1.5rem 1.5rem 0"><h3 class="card-title">Fleet Directory</h3></div>
+      <div class="table-responsive" style="margin-top:1.5rem">
+        <table class="premium-table" id="vehiclesTable">
+          <thead><tr><th>Vehicle</th><th>Type</th><th>Plate</th><th>Color</th><th>Value</th><th>Mileage</th><th>Insurance</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ADD VEHICLE MODAL -->
+<div class="modal-overlay" id="addVehicleModal">
+  <div class="modal-card" style="max-width:680px">
+    <div class="modal-header"><h3 class="modal-title"><i class="ph ph-car"></i> Add Vehicle</h3><button class="icon-btn" onclick="closeModal('addVehicleModal')"><i class="ph ph-x"></i></button></div>
+    <div class="modal-body">
+      <form id="addVehicleForm">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Make *</label><input type="text" name="make" class="form-control" required placeholder="Ford"></div>
+          <div class="form-group"><label class="form-label">Model *</label><input type="text" name="model" class="form-control" required placeholder="Transit"></div>
+          <div class="form-group"><label class="form-label">Year</label><input type="number" name="year" class="form-control" placeholder="2022" min="1990" max="2030"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Plate Number</label><input type="text" name="plate_number" class="form-control" placeholder="ABC-1234"></div>
+          <div class="form-group"><label class="form-label">Color</label><input type="text" name="color" class="form-control" placeholder="White"></div>
+          <div class="form-group"><label class="form-label">Type</label>
+            <select name="vehicle_type" class="form-control">
+              <option value="sedan">Sedan</option><option value="suv">SUV</option><option value="truck">Truck</option><option value="van" selected>Van</option><option value="bus">Bus</option><option value="motorcycle">Motorcycle</option><option value="heavy_equipment">Heavy Equipment</option><option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Estimated Value ($)</label><input type="number" name="value_estimate" class="form-control" value="0" min="0" step="0.01"></div>
+          <div class="form-group"><label class="form-label">Current Mileage</label><input type="number" name="mileage" class="form-control" value="0" min="0"></div>
+          <div class="form-group"><label class="form-label">Insurance Expiry</label><input type="date" name="insurance_expiry" class="form-control"></div>
+        </div>
+        <div class="form-group"><label class="form-label">VIN</label><input type="text" name="vin" class="form-control" placeholder="Optional"></div>
+        <div class="form-group"><label class="form-label">Notes</label><textarea name="notes" class="form-control" rows="2"></textarea></div>
+        <div style="display:flex;gap:1rem;margin-top:1.5rem">
+          <button type="button" onclick="closeModal('addVehicleModal')" class="action-btn btn-ghost" style="flex:1;justify-content:center">Cancel</button>
+          <button type="submit" class="action-btn btn-primary" style="flex:2;justify-content:center"><i class="ph ph-floppy-disk"></i> Add Vehicle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT VEHICLE MODAL -->
+<div class="modal-overlay" id="editVehicleModal">
+  <div class="modal-card" style="max-width:600px">
+    <div class="modal-header"><h3 class="modal-title"><i class="ph ph-pencil-simple"></i> Edit Vehicle</h3><button class="icon-btn" onclick="closeModal('editVehicleModal')"><i class="ph ph-x"></i></button></div>
+    <div class="modal-body">
+      <form id="editVehicleForm">
+        <input type="hidden" id="editVehicleId" name="id">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Make *</label><input type="text" id="editVehicleMake" name="make" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Model *</label><input type="text" id="editVehicleModel" name="model" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Year</label><input type="number" id="editVehicleYear" name="year" class="form-control"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Plate</label><input type="text" id="editVehiclePlate" name="plate_number" class="form-control"></div>
+          <div class="form-group"><label class="form-label">Color</label><input type="text" id="editVehicleColor" name="color" class="form-control"></div>
+          <div class="form-group"><label class="form-label">Type</label>
+            <select id="editVehicleType" name="vehicle_type" class="form-control">
+              <option value="sedan">Sedan</option><option value="suv">SUV</option><option value="truck">Truck</option><option value="van">Van</option><option value="bus">Bus</option><option value="motorcycle">Motorcycle</option><option value="heavy_equipment">Heavy Equipment</option><option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Value ($)</label><input type="number" id="editVehicleValue" name="value_estimate" class="form-control" step="0.01"></div>
+          <div class="form-group"><label class="form-label">Mileage</label><input type="number" id="editVehicleMileage" name="mileage" class="form-control"></div>
+          <div class="form-group"><label class="form-label">Status</label>
+            <select id="editVehicleStatus" name="status" class="form-control">
+              <option value="active">Active</option><option value="maintenance">Maintenance</option><option value="inactive">Inactive</option><option value="sold">Sold</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Notes</label><textarea id="editVehicleNotes" name="notes" class="form-control" rows="2"></textarea></div>
+        <div style="display:flex;gap:1rem;margin-top:1.5rem">
+          <button type="button" onclick="closeModal('editVehicleModal')" class="action-btn btn-ghost" style="flex:1;justify-content:center">Cancel</button>
+          <button type="submit" class="action-btn btn-primary" style="flex:2;justify-content:center"><i class="ph ph-floppy-disk"></i> Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/landlord.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+<script src="../assets/js/vehicles.js"></script>
+</body>
+</html>

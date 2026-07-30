@@ -1,0 +1,12 @@
+/* ============================================================
+   Maintenance Page
+   ============================================================ */
+#urgentCardsGrid .card {
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+#urgentCardsGrid .card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Priority colours already handled by badge system */

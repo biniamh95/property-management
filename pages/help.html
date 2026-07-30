@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - ApexAsset Management</title>
+
+    <!-- Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons for premium modern iconography -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/variables.css">
+<script>!function(){var t=localStorage.getItem("apex_theme")||"light";document.documentElement.setAttribute("data-theme",t)}()</script>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/help.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"><i class="ph-fill ph-buildings"></i></div>
+                    <span>ApexAsset</span>
+                </div>
+            </div>
+
+            <div class="sidebar-menu">
+                <div class="menu-label">Overview</div>
+                <a href="overview.html" class="menu-item nav-item" id="nav-overview"><i class="ph ph-squares-four"></i>
+                    Dashboard</a>
+                <a href="analytics.html" class="menu-item nav-item" id="nav-analytics"><i class="ph ph-chart-line-up"></i>
+                    Analytics</a>
+                <a href="financials.html" class="menu-item nav-item" id="nav-financials"><i class="ph ph-wallet"></i>
+                    Financials</a>
+
+                <div class="menu-label">Asset Management</div>
+                <a href="properties.html" class="menu-item nav-item" id="nav-properties"><i class="ph ph-house-line"></i>
+                    Properties</a>
+                <a href="vehicles.html" class="menu-item nav-item" id="nav-vehicles"><i class="ph ph-car"></i> Vehicles</a>
+                <a href="equipment.html" class="menu-item nav-item" id="nav-equipment"><i class="ph ph-wrench"></i>
+                    Equipment</a>
+
+                <div class="menu-label">People & Operations</div>
+                <a href="tenants.html" class="menu-item nav-item" id="nav-tenants"><i class="ph ph-users"></i> Tenants</a>
+                <a href="maintenance.html" class="menu-item nav-item" id="nav-maintenance"><i class="ph ph-toolbox"></i>
+                    Maintenance</a>
+
+                <div class="menu-label">System</div>
+                <a href="reports.html" class="menu-item nav-item" id="nav-reports"><i class="ph ph-file-text"></i> Reports</a>
+                <a href="settings.html" class="menu-item nav-item" id="nav-settings"><i class="ph ph-gear"></i> Settings</a>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="action-btn"
+                    style="width: 100%; justify-content: center; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); box-shadow: none;">
+                    <i class="ph ph-cloud-arrow-up"></i> Cloud Sync
+                </button>
+                <a href="help.html" class="menu-item" style="margin-top: 0.5rem;"><i class="ph ph-question"></i> Help Center</a>
+                <a href="#" class="menu-item" id="logoutBtn" style="color: #ef4444;"><i class="ph ph-sign-out"></i>
+                    Logout</a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP NAVBAR -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="sidebarToggle"><i class="ph ph-list"></i></button>
+                    <div class="search-bar">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" placeholder="Search assets, properties, tenants...">
+                    </div>
+                </div>
+
+                <div class="header-right">
+
+                    <button class="icon-btn" title="Toggle Dark Mode" id="themeToggle"><i
+                            class="ph ph-moon"></i></button>
+                    <button class="icon-btn"><i class="ph ph-chat-circle-text"></i></button>
+                    <button class="icon-btn" id="notifBtn">
+                        <i class="ph ph-bell"></i>
+                        <span class="badge" style="display:none"></span>
+                    </button>
+
+                    <div class="user-profile">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="User Avatar" class="avatar">
+                        <div class="user-info">
+                            <span class="user-name" id="userNameDisplay">Loading...</span>
+                            <span class="user-role">Admin</span>
+                        </div>
+                        <i class="ph ph-caret-down"
+                            style="color: var(--text-secondary); font-size: 0.875rem; margin-left: 0.25rem;"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- DASHBOARD BODY -->
+            <div class="dashboard-body">
+                <!-- HELP SECTION -->
+                <div id="helpCenter" class="dashboard-section active">
+                    
+                    <!-- Search Banner -->
+                    <div class="help-hero">
+                        <h1 class="help-title">How can we help you?</h1>
+                        <p style="margin-bottom: 2rem; opacity: 0.9;">Search our knowledge base or browse categories below.</p>
+                        <div class="help-search-container">
+                            <i class="ph ph-magnifying-glass help-search-icon"></i>
+                            <input type="text" class="help-search-input" placeholder="e.g. How do I add a new property?">
+                        </div>
+                    </div>
+
+                    <!-- Category Grid -->
+                    <div class="help-category-grid">
+                        <div class="help-category-card">
+                            <div class="help-category-icon">
+                                <i class="ph ph-rocket-launch"></i>
+                            </div>
+                            <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-primary);">Getting Started</h3>
+                            <p style="font-size: 0.875rem; color: var(--text-muted);">Learn the basics and set up your dashboard.</p>
+                        </div>
+                        
+                        <div class="help-category-card">
+                            <div class="help-category-icon">
+                                <i class="ph ph-credit-card"></i>
+                            </div>
+                            <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-primary);">Billing & Payments</h3>
+                            <p style="font-size: 0.875rem; color: var(--text-muted);">Manage subscriptions and tenant invoicing.</p>
+                        </div>
+                        
+                        <div class="help-category-card">
+                            <div class="help-category-icon">
+                                <i class="ph ph-wrench"></i>
+                            </div>
+                            <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-primary);">Maintenance</h3>
+                            <p style="font-size: 0.875rem; color: var(--text-muted);">Tracking work orders and dispatching vendors.</p>
+                        </div>
+                        
+                        <div class="help-category-card">
+                            <div class="help-category-icon">
+                                <i class="ph ph-chart-line-up"></i>
+                            </div>
+                            <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-primary);">Reports & Data</h3>
+                            <p style="font-size: 0.875rem; color: var(--text-muted);">Exporting financials and understanding analytics.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Section -->
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">Frequently Asked Questions</h2>
+                    </div>
+                    
+                    <div class="faq-container">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>How do I export my financial data?</span>
+                                <i class="ph ph-caret-down faq-icon"></i>
+                            </div>
+                            <div class="faq-answer">
+                                You can export your financial data by navigating to the "Reports" section in the left sidebar. From there, locate the "Financial Summary" card and click either the PDF or CSV button to generate your export. The file will be available in the "Recent Exports" table below.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>Can I assign multiple tenants to one unit?</span>
+                                <i class="ph ph-caret-down faq-icon"></i>
+                            </div>
+                            <div class="faq-answer">
+                                Currently, the system supports one primary tenant per unit for billing purposes. However, you can add co-signers or additional occupants to the primary tenant's profile notes. We are working on multi-tenant lease structures for a future update.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>How do I change my dashboard theme?</span>
+                                <i class="ph ph-caret-down faq-icon"></i>
+                            </div>
+                            <div class="faq-answer">
+                                To toggle between light and dark modes, click the moon icon (<i class="ph ph-moon"></i>) located in the top right corner of the navigation bar. Your preference will be saved locally.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>What happens when I mark a work order as "Urgent"?</span>
+                                <i class="ph ph-caret-down faq-icon"></i>
+                            </div>
+                            <div class="faq-answer">
+                                When a maintenance request is marked as "Urgent" or "High" priority, it is automatically pinned to the top of the Maintenance Hub dashboard in red or orange cards. If you have SMS alerts enabled in Settings, administrators will also receive a text notification.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Support Form -->
+                    <div class="contact-support-card">
+                        <div style="text-align: center; margin-bottom: 1.5rem;">
+                            <h3 style="font-size: 1.25rem; font-weight: 600; color: var(--text-primary);">Still need help?</h3>
+                            <p style="font-size: 0.875rem; color: var(--text-muted);">Send us a message and our team will get back to you within 24 hours.</p>
+                        </div>
+                        
+                        <form id="supportForm">
+                            <div class="form-group">
+                                <label class="form-label">Topic</label>
+                                <select class="form-control" required>
+                                    <option value="" disabled selected>Select a topic...</option>
+                                    <option value="billing">Billing Issue</option>
+                                    <option value="technical">Technical Support</option>
+                                    <option value="feature">Feature Request</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-control" rows="4" placeholder="Please describe your issue in detail..." required></textarea>
+                            </div>
+                            <button type="submit" class="action-btn" style="width: 100%; justify-content: center; background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple)); color: white; border: none; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);">Submit Ticket</button>
+                        </form>
+                    </div>
+
+                    <!-- Toast Notification -->
+                    <div id="supportToast" style="display: none; position: fixed; bottom: 2rem; right: 2rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem 1.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; align-items: center; gap: 1rem;">
+                        <div style="background: rgba(16, 185, 129, 0.2); color: var(--accent-success); border-radius: 50%; width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center;">
+                            <i class="ph ph-check"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-size: 0.875rem; font-weight: 600; color: var(--text-primary); margin: 0;">Ticket Submitted</h4>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin: 0;">We'll be in touch shortly!</p>
+                        </div>
+                    </div>
+
+                </div> <!-- End Dashboard Section / Body -->
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
+    <script src="../assets/js/help.js"></script>
+    <script>
+    // Allow any authenticated user to access help
+    document.addEventListener('DOMContentLoaded', async () => {
+        const auth = await API.checkAuth();
+        if (!auth.authenticated) { window.location.href = '../login.html'; return; }
+        const nameEl = document.getElementById('userNameDisplay');
+        const roleEl = document.querySelector('.user-info .user-role');
+        if (nameEl) nameEl.textContent = auth.user.name;
+        if (roleEl) roleEl.textContent = auth.user.role.charAt(0).toUpperCase() + auth.user.role.slice(1);
+    });
+    </script>
+</body>
+</html>
+
